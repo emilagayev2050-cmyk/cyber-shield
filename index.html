@@ -1,63 +1,88 @@
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CYBER SHIELD</title>
+<title>CYBER SHIELD | Security Center</title>
 <style>
-body {
-    margin: 0;
-    background: #080d18;
-    color: #00ffae;
-    font-family: Arial, sans-serif;
-}
-header {
-    padding: 25px;
-    text-align: center;
-    border-bottom: 1px solid #00ffae;
-}
-h1 { letter-spacing: 5px; }
-.container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-}
-.card {
-    background: #111b2b;
-    padding: 25px;
-    margin: 15px 0;
-    border: 1px solid #174c52;
-    border-radius: 10px;
-}
-.status { color: #00ffae; }
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#e5edf7;font-family:Arial,sans-serif}
+header{padding:24px 5%;background:#101a2b;border-bottom:1px solid #19394a}
+h1{color:#00e6a0;letter-spacing:4px;margin:0}
+header p{color:#8497ae}
+main{max-width:1250px;margin:30px auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#111c2e;border:1px solid #20354b;border-radius:12px;padding:22px}
+.card h3{color:#8da5bf;font-size:13px}
+.value{font-size:25px;color:#00e6a0;font-weight:bold}
+.muted{color:#91a2b8;font-size:13px}
+.status{color:#00e6a0}
+section{margin-top:25px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:13px;border-bottom:1px solid #26384d}
+th{color:#00e6a0}
+button{background:#00a879;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer}
+footer{text-align:center;padding:30px;color:#71849b}
+@media(max-width:600px){td,th{padding:8px;font-size:12px}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>CYBER SHIELD</h1>
-<p>ADVANCED SECURITY CONTROL PANEL</p>
+<p>ADVANCED SECURITY MONITORING CENTER</p>
 </header>
-
-<div class="container">
-
+<main>
+<div class="grid">
 <div class="card">
-<h2>System Status</h2>
-<p class="status">● SYSTEM ONLINE</p>
+<h3>SYSTEM STATUS</h3>
+<div class="value status">ONLINE</div>
+<p class="muted">Dashboard is operational</p>
 </div>
-
 <div class="card">
-<h2>Protection</h2>
-<p>DDoS Protection: Monitoring</p>
-<p>Bot Detection: Monitoring</p>
-<p>IP Security: Monitoring</p>
+<h3>TRAFFIC ANALYTICS</h3>
+<div class="value" id="traffic">--</div>
+<p class="muted">Cloudflare verisi bekleniyor</p>
 </div>
-
 <div class="card">
-<h2>Security Dashboard</h2>
-<p>Security monitoring panel is ready.</p>
+<h3>BLOCKED REQUESTS</h3>
+<div class="value" id="blocked">--</div>
+<p class="muted">Gerçek güvenlik verisi bekleniyor</p>
+</div>
+<div class="card">
+<h3>BOT ACTIVITY</h3>
+<div class="value">NOT CONNECTED</div>
+<p class="muted">Bot analiz bağlantısı henüz kurulmadı</p>
+</div>
 </div>
 
-</div>
+<section class="card">
+<h2>PROTECTION MODULES</h2>
+<table>
+<tr><th>Module</th><th>Status</th></tr>
+<tr><td>DDoS Protection</td><td class="status">Cloudflare infrastructure</td></tr>
+<tr><td>IP Intelligence</td><td>Not connected</td></tr>
+<tr><td>Bot Detection</td><td>Not connected</td></tr>
+<tr><td>Security Logs</td><td>Not connected</td></tr>
+<tr><td>Web Analytics</td><td>Enabled / awaiting data</td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2>SECURITY EVENT CENTER</h2>
+<p class="muted">Henüz güvenlik olayları için veri kaynağı bağlanmadı.</p>
+<p id="time"></p>
+<button onclick="checkTime()">Refresh status</button>
+</section>
+</main>
+<footer>CYBER SHIELD © 2026 | SECURITY MONITORING</footer>
+<script>
+function checkTime(){
+document.getElementById("time").textContent=
+"Dashboard checked: "+new Date().toLocaleString();
+}
+checkTime();
+</script>
 </body>
 </html>
+```
